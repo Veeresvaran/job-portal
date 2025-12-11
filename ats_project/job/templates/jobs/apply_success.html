@@ -1,0 +1,7 @@
+{% extends 'jobs/base.html' %}
+{% block content %}
+<div class="alert alert-success">
+  Thank you! Your application has been submitted.
+</div>
+<a href="{% url 'jobs:job_list' %}" class="btn btn-link">Back to jobs</a>
+{% endblock %}

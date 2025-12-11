@@ -1,0 +1,17 @@
+{% extends 'jobs/base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-md-7">
+    <h3>{{ job.title }}</h3>
+    <p>{{ job.description|linebreaks }}</p>
+  </div>
+  <div class="col-md-5">
+    <h5>Apply for this job</h5>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn btn-success" type="submit">Submit Application</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

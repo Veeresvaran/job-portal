@@ -1,0 +1,27 @@
+{% extends 'jobs/base.html' %}
+{% block content %}
+
+<!-- Create Job Button -->
+<a href="{% url 'jobs:create_job' %}" class="btn btn-primary mb-3">Create New Job</a>
+
+<h3>Recruiter Dashboard</h3>
+<form method="get" class="mb-3">
+  <input type="search" name="q" placeholder="Search applicant" class="form-control" value="{{ request.GET.q }}">
+</form>
+<table class="table table-striped">
+  <thead><tr><th>Name</th><th>Job</th><th>Email</th><th>Status</th><th>Applied</th></tr></thead>
+  <tbody>
+  {% for app in applications %}
+    <tr>
+      <td><a href="{% url 'jobs:application_detail' app.pk %}">{{ app.name }}</a></td>
+      <td>{{ app.job.title }}</td>
+      <td>{{ app.email }}</td>
+      <td>{{ app.get_status_display }}</td>
+      <td>{{ app.applied_at|date:"Y-m-d H:i" }}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="5">No applications found.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

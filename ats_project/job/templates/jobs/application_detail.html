@@ -1,0 +1,22 @@
+{% extends 'jobs/base.html' %}
+{% block content %}
+<h4>{{ app.name }} — {{ app.job.title }}</h4>
+<p><strong>Email:</strong> {{ app.email }}</p>
+<p><strong>Phone:</strong> {{ app.phone }}</p>
+<p><strong>Cover letter:</strong></p>
+<pre>{{ app.cover_letter }}</pre>
+<p><strong>Resume:</strong> <a href="{{ app.resume.url }}" target="_blank">Download</a></p>
+
+<form method="post">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label for="status">Status</label>
+    <select name="status" id="status" class="form-select">
+      {% for val,label in status_choices %}
+        <option value="{{ val }}" {% if app.status == val %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button class="btn btn-primary" type="submit">Update Status</button>
+</form>
+{% endblock %}
