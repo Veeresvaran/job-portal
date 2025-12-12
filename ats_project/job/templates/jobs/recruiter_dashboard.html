@@ -1,27 +1,104 @@
-{% extends 'jobs/base.html' %}
+{% extends "jobs/base.html" %}
+{% block title %}Recruiter Dashboard{% endblock %}
+
 {% block content %}
 
-<!-- Create Job Button -->
-<a href="{% url 'jobs:create_job' %}" class="btn btn-primary mb-3">Create New Job</a>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="m-0">Recruiter Dashboard</h2>
+    <a href="{% url 'jobs:create_job' %}" class="btn btn-primary">+ Post New Job</a>
+</div>
 
-<h3>Recruiter Dashboard</h3>
-<form method="get" class="mb-3">
-  <input type="search" name="q" placeholder="Search applicant" class="form-control" value="{{ request.GET.q }}">
-</form>
-<table class="table table-striped">
-  <thead><tr><th>Name</th><th>Job</th><th>Email</th><th>Status</th><th>Applied</th></tr></thead>
-  <tbody>
-  {% for app in applications %}
-    <tr>
-      <td><a href="{% url 'jobs:application_detail' app.pk %}">{{ app.name }}</a></td>
-      <td>{{ app.job.title }}</td>
-      <td>{{ app.email }}</td>
-      <td>{{ app.get_status_display }}</td>
-      <td>{{ app.applied_at|date:"Y-m-d H:i" }}</td>
-    </tr>
-  {% empty %}
-    <tr><td colspan="5">No applications found.</td></tr>
-  {% endfor %}
-  </tbody>
+<!-- Stats -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <h5>Total Jobs</h5>
+                <h2>{{ jobs.count }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <h5>Applications</h5>
+                <h2>{{ applications.count }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Job List -->
+<h4 class="mt-4">Your Job Posts</h4>
+<table class="table table-bordered table-striped mt-2">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Location</th>
+            <th>Posted</th>
+            <th>Applications</th>
+            <th style="width: 180px;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for job in jobs %}
+        <tr>
+            <td>{{ job.title }}</td>
+            <td>{{ job.location }}</td>
+            <td>{{ job.created_at|date:"Y-m-d" }}</td>
+            <td>{{ job.applications.count }}</td>
+
+            <td class="d-flex gap-2">
+                <a href="{% url 'jobs:update_job' job.pk %}" class="btn btn-warning btn-sm">Edit</a>
+                <a href="{% url 'jobs:delete_job' job.pk %}" class="btn btn-danger btn-sm">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" class="text-center">No jobs posted yet.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
 </table>
+
+<!-- Application Search -->
+<h4 class="mt-5">Recent Applications</h4>
+
+<form method="get" class="mb-3">
+    <input type="search" name="q" placeholder="Search applicants…" class="form-control"
+           value="{{ request.GET.q }}">
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Applicant</th>
+            <th>Job</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Applied On</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for app in applications %}
+        <tr>
+            <td>
+                <a href="{% url 'jobs:application_detail' app.pk %}">
+                    {{ app.name }}
+                </a>
+            </td>
+            <td>{{ app.job.title }}</td>
+            <td>{{ app.email }}</td>
+            <td>{{ app.get_status_display }}</td>
+            <td>{{ app.applied_at|date:"Y-m-d H:i" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" class="text-center">No applications found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
 {% endblock %}

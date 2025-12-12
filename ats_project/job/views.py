@@ -46,13 +46,36 @@ def application_detail(request, pk):
 
 @login_required
 def create_job(request):
-    if request.method == 'POST':
+    if request.method == "POST":
         form = JobForm(request.POST)
         if form.is_valid():
             job = form.save(commit=False)
-            job.slug = slugify(job.title)  # creates URL-friendly slug
+            job.recruiter = request.user   # only if your Job model has recruiter field
+            job.slug = slugify(job.title)  # generates slug
             job.save()
-            return redirect('jobs:dashboard')  # redirect to recruiter dashboard
+            return redirect("jobs:job_list")
     else:
         form = JobForm()
-    return render(request, 'jobs/create_job.html', {'form': form})
+
+    return render(request, "jobs/create_job.html", {"form": form})
+
+
+@login_required
+def update_job(request, pk):
+    job = get_object_or_404(Job, pk=pk, recruiter=request.user)
+    form = JobForm(request.POST or None, instance=job)
+
+    if form.is_valid():
+        form.save()
+        return redirect("jobs:job_list")
+
+    return render(request, "jobs/job_form.html", {"form": form})
+
+@login_required
+def delete_job(request, pk):
+    job = get_object_or_404(Job, pk=pk, recruiter=request.user)
+    if request.method == "POST":
+        job.delete()
+        return redirect("jobs:job_list")
+
+    return render(request, "jobs/job_confirm_delete.html", {"job": job})

@@ -1,7 +1,24 @@
-{% extends 'jobs/base.html' %}
+{% extends "jobs/base.html" %}
+{% block title %}Application Submitted{% endblock %}
+
 {% block content %}
-<div class="alert alert-success">
-  Thank you! Your application has been submitted.
+<div class="text-center mt-5">
+
+    <div class="card shadow-sm p-4 mx-auto" style="max-width: 500px;">
+        <h2 class="text-success mb-3">🎉 Application Submitted!</h2>
+
+        <p class="fw-semibold">Thank you for applying.</p>
+        <p>
+            Your application has been successfully sent to the recruiter.
+            They will contact you by email if your profile matches the job requirements.
+        </p>
+
+        <hr>
+
+        <a href="{% url 'jobs:job_list' %}" class="btn btn-primary mt-3">
+            Back to Job Listings
+        </a>
+    </div>
+
 </div>
-<a href="{% url 'jobs:job_list' %}" class="btn btn-link">Back to jobs</a>
 {% endblock %}

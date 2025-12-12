@@ -1,15 +1,37 @@
 {% extends 'jobs/base.html' %}
 {% block title %}Open jobs{% endblock %}
+
 {% block content %}
-<h2>Open Positions</h2>
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="m-0">Open Positions</h2>
+
+  {% if user.is_authenticated %}
+    <div>
+      <a href="{% url 'jobs:create_job' %}" class="btn btn-outline-primary btn-sm">Post a Job</a>
+    </div>
+  {% endif %}
+</div>
+
 <ul class="list-group">
   {% for job in jobs %}
   <li class="list-group-item d-flex justify-content-between align-items-center">
     <div>
-      <h5><a href="{% url 'jobs:job_detail' job.slug %}">{{ job.title }}</a></h5>
-      <small>{{ job.location }} • {{ job.created_at|date:"Y-m-d" }}</small>
+      <h5 class="mb-1">
+        <a href="{% url 'jobs:job_detail' job.slug %}">{{ job.title }}</a>
+      </h5>
+      <small class="text-muted">{{ job.location }} • {{ job.created_at|date:"Y-m-d" }}</small>
     </div>
-    <a class="btn btn-sm btn-primary" href="{% url 'jobs:job_detail' job.slug %}">Apply</a>
+
+    <div class="d-flex gap-2">
+      <!-- Public Apply button -->
+      <a class="btn btn-sm btn-primary" href="{% url 'jobs:job_detail' job.slug %}">Apply</a>
+
+      <!-- Show Edit/Delete only to job owner -->
+      {% if user.is_authenticated and job.recruiter == user %}
+        <a class="btn btn-sm btn-warning" href="{% url 'jobs:update_job' job.pk %}">Edit</a>
+        <a class="btn btn-sm btn-danger" href="{% url 'jobs:delete_job' job.pk %}">Delete</a>
+      {% endif %}
+    </div>
   </li>
   {% empty %}
   <li class="list-group-item">No jobs posted yet.</li>
