@@ -26,14 +26,24 @@ View all applications for each job.
 Update the status of applications (e.g., New, Reviewed, Interview, Offer, Rejected).
 Login / Logout: Secure login via Django admin (recruiter account).
 
+Match Percentage (New Feature)
+Each application now displays a Match Percentage that helps recruiters quickly evaluate how closely a candidate aligns with job requirements.
+This is calculated using the Groq API (LLM-based text analysis comparing job description vs. resume/cover letter).
+Color-Coded Badges
+🟩 Green (≥ 70%) – Strong match
+🟨 Yellow (50–69%) – Moderate match
+🟥 Red (< 50%) – Weak match
+This gives recruiters instant insight into candidate relevance without manually scanning the full resume.
+
 Technology Stack
 Backend: Django 5.2
 Frontend: HTML, Bootstrap 5, Django templates
 Database: SQLite (default, can switch to PostgreSQL or MySQL)
 File Uploads: Candidate resumes and cover letters
 Authentication: Django built-in user authentication for recruiters
-Installation & Setup
+AI Integration: Groq API for match-percentage processing
 
+Installation & Setup
 Clone the repository
 git clone <repository-url>
 cd <project-folder>
@@ -75,3 +85,6 @@ This README ensures your client understands:
 How candidates apply,
 How recruiters manage jobs and applications,
 How to install and run the system.
+
+
+
