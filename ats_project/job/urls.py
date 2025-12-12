@@ -12,4 +12,5 @@ urlpatterns = [
     path('update/<int:pk>/', views.update_job, name='update_job'),
     path('delete/<int:pk>/', views.delete_job, name='delete_job'),
     path('application-detail/<int:pk>/', views.application_detail, name='application_detail'),
+    path('logout/', views.logout_view, name='logout'),
 ]

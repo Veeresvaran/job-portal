@@ -14,7 +14,7 @@ STATUS_CHOICES = [
 class Job(models.Model):
     title = models.CharField(max_length=200)
     slug = models.SlugField(unique=True , default="default-slug")
-    description = models.TextField(default="No description")
+    description = models.TextField()
     location = models.CharField(max_length=100, blank=True)
     created_at = models.DateTimeField(default=timezone.now)
     recruiter = models.ForeignKey(User, on_delete=models.CASCADE)

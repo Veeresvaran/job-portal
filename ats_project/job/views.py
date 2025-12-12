@@ -2,6 +2,7 @@ from django.shortcuts import render, get_object_or_404, redirect
 from .models import Job, Application
 from .forms import ApplicationForm
 from django.contrib.auth.decorators import login_required  # use for recruiter access
+from django.contrib.auth import logout
 from django.utils.text import slugify
 from .forms import JobForm
 
@@ -25,14 +26,20 @@ def job_detail(request, slug):
 def apply_success(request):
     return render(request, 'jobs/apply_success.html')
 
+def logout_view(request):
+    """Log out recruiter and send to job list."""
+    logout(request)
+    return redirect('jobs:job_list')
+
 # Recruiter dashboard - requires login; for quick demo you can restrict via @login_required
 @login_required
 def dashboard(request):
-    applications = Application.objects.select_related('job').order_by('-applied_at')
+    jobs = Job.objects.filter(recruiter=request.user)
+    applications = Application.objects.select_related('job').filter(job__recruiter=request.user).order_by('-applied_at')
     q = request.GET.get('q')
     if q:
         applications = applications.filter(name__icontains=q)  # simple search
-    return render(request, 'jobs/recruiter_dashboard.html', {'applications': applications})
+    return render(request, 'jobs/recruiter_dashboard.html', {'jobs': jobs, 'applications': applications})
 
 @login_required
 def application_detail(request, pk):
